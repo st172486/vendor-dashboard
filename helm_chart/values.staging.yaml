@@ -1,0 +1,16 @@
+environment: staging
+
+ingress:
+  hosts:
+    - 'app-staging.gocentriq.com'
+
+strategy:
+  rollingUpdate:
+    maxSurge: 25%
+    maxUnavailable: 100%
+  type: RollingUpdate
+
+tolerations:
+  - key: 'Team'
+    value: 'App'
+    effect: 'NoExecute'

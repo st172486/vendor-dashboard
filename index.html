@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- GoCentriQ favicon with aggressive override -->
+  <link rel="icon" href="/centriq-favicon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="/centriq-favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Service Worker registration for better dynamic import handling
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function (registration) {
+            console.log('SW registered: ', registration);
+          })
+          .catch(function (registrationError) {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+
+    // Only block non-GoCentriQ favicons, preserve our own
+    (function () {
+      // Monitor for favicon links being added that aren't ours
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1 && node.tagName === 'LINK' &&
+              node.rel && node.rel.includes('icon') &&
+              !node.href.includes('centriq-favicon.svg')) {
+              // Replace with our favicon
+              node.href = '/centriq-favicon.svg';
+            }
+          });
+
+          // Also check for href attribute changes on existing favicon links
+          if (mutation.type === 'attributes' &&
+            mutation.target.tagName === 'LINK' &&
+            mutation.target.rel?.includes('icon') &&
+            !mutation.target.href.includes('centriq-favicon.svg')) {
+            mutation.target.href = '/centriq-favicon.svg';
+          }
+        });
+      });
+
+      observer.observe(document, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['href']
+      });
+    })();
+  </script>
+  <title>GoCentriQ - Client Management Dashboard</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

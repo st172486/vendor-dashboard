@@ -1,0 +1,10 @@
+environment: qa
+
+ingress:
+  hosts:
+    - 'app-qa.gocentriq.com'
+
+tolerations:
+  - key: 'Team'
+    value: 'App'
+    effect: 'NoExecute'

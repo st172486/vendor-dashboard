@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ include "centriq.fullname" . }}
+spec:
+  parentRefs:
+    - name: {{ .Values.ingress.ingressName }}
+      namespace: istio-system
+  hostnames:
+  {{- range .Values.ingress.hosts }}
+    - {{ .  }}
+  {{- end }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ include "centriq.fullname" . }}
+          port: {{ .Values.service.port }}

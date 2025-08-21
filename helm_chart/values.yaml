@@ -1,0 +1,30 @@
+replicaCount: 1
+
+image:
+  repository: docker.io/leoforce/centriqfrontend
+  pullPolicy: Always
+  tag: 'latest'
+
+serviceAccount:
+  create: true
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  ingressName: istio-ingressgateway
+
+resources:
+  limits:
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 300

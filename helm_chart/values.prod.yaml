@@ -1,0 +1,17 @@
+environment: production
+
+ingress:
+  hosts:
+    - 'gocentriq.com'
+
+resources:
+  limits:
+    memory: 1Gi
+  requests:
+    cpu: 200m
+    memory: 512Mi
+
+tolerations:
+  - key: 'Team'
+    value: 'App'
+    effect: 'NoExecute'
